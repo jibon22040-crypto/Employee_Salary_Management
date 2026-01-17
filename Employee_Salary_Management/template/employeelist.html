@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<h2 style="text-align:center; margin-bottom:20px;">Salary List</h2>
+<style>
+    .table-wrapper {
+        overflow-x: auto;
+        margin: 0 auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    thead {
+        background: #4facfe;
+        color: white;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tbody tr:hover {
+        background: #f1f8ff;
+    }
+
+    .photo {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #4facfe;
+    }
+
+    @media (max-width: 768px) {
+        th, td {
+            padding: 10px 5px;
+            font-size: 14px;
+        }
+        .photo {
+            width: 40px;
+            height: 40px;
+        }
+    }
+</style>
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Employee Name</th>
+                <th>Photo</th>
+                <th>Basic Salary</th>
+                <th>Gross Salary</th>
+                <th>Net Salary</th>
+                <th>Employee_Details</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in employees %}
+            <tr>
+                <td>{{ s.Employee_Name }}</td>
+                <td>
+                    {% if s.Employee_Photo %}
+                    <img src="{{ s.Employee_Photo.url }}" height="50" width="50" alt="">
+                    {% else %}
+                    <p>No image</p>  
+                    {% endif %}       
+                </td>
+                <td>{{ s.Basic_Salary }}</td>
+                <td>{{ s.Gross_salary }}</td>
+                <td>{{ s.Net_salary }}</td>
+                <td><a href="{% url 'Employee_Details' s.id %}">Details</a></td>
+                <td><a href="{% url 'Edit_List' s.id %}">Edit</a></td>
+                <td><a href="{% url 'Delete' s.id %}">Delete</a></td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+</div>
+
+
+
+{% endblock body %}

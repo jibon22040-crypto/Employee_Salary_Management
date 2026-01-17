@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Salary Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #2c3e50;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li {
+            margin-left: 20px;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            background: #1abc9c;
+        }
+
+        /* Card */
+        .detail-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .detail-card {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .detail-card h2 {
+            color: #4facfe;
+            margin-bottom: 25px;
+        }
+
+        .employee-photo img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #4facfe;
+            margin-bottom: 20px;
+        }
+
+        .employee-info {
+            text-align: left;
+        }
+
+        .employee-info p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        .employee-info p strong {
+            color: #2c3e50;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #4facfe;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #00f2fe;
+        }
+
+        @media (max-width: 600px) {
+            .detail-card {
+                padding: 20px;
+            }
+
+            .employee-photo img {
+                width: 100px;
+                height: 100px;
+            }
+
+            .employee-info p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Detail Card -->
+<div class="detail-wrapper">
+    <div class="detail-card">
+        <h2>Salary Details</h2>
+        <div class="employee-photo">
+            <img src="{{ Employee_list.Employee_Photo.url }}" height="50" width="50" alt="Employee Name">
+        </div>
+
+        <div class="employee-info">
+            <p><strong>Employee Name:</strong>{{Employee_list.Employee_Name}}</p>
+            <p><strong>Basic Salary:</strong>{{Employee_list.Basic_Salary}}</p>
+            <p><strong>HRA:</strong>{{Employee_list.hra}}</p>
+            <p><strong>Bonus:</strong>{{Employee_list.Bonus}}</p>
+            <p><strong>Tax Percentage:</strong>{{Employee_list.Tax_Percent}}</p>
+            <p><strong>Gross Salary:</strong>{{Employee_list.Gross_salary}}</p>
+            <p><strong>Net Salary:</strong>{{Employee_list.Net_salary}}</p>
+        </div>
+
+        <a href="{% url 'Employee_List' %}" class="btn-back">Back to List</a>
+    </div>
+</div>
+
+</body>
+</html>

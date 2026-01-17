@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: radial-gradient(circle at top, #222, #000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .signin-container {
+            width: 360px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .signin-container h2 {
+            text-align: center;
+            color: #00ffff;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .input-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #555;
+            outline: none;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .input-box label {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus ~ label,
+        .input-box input:valid ~ label {
+            top: -6px;
+            color: #00ffff;
+            font-size: 12px;
+        }
+
+        .input-box input:focus {
+            border-bottom-color: #00ffff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: linear-gradient(45deg, #00ffff, #00aaff);
+            color: #000;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #00ffff;
+        }
+
+        .links {
+            margin-top: 20px;
+            text-align: center;
+            color: #aaa;
+        }
+
+        .links a {
+            color: #00ffff;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="signin-container">
+    <h2>Sign In</h2>
+
+    
+    {% if messages %}
+    
+    {% for data in messages %}
+
+    <p>{{data}}</p>
+        
+    {% endfor %}
+
+    {% endif %}
+        
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="input-box">
+            <input type="text" name="User_Name" required>
+            <label>User_Name</label>
+        </div>
+
+        <div class="input-box">
+            <input type="password" name="Password" required>
+            <label>Password</label>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <div class="links">
+            <p>Don't have an account? <a href="{% url 'Sign_Up' %}">Sign Up</a></p>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
